@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>X4: Foundations – Kompendium</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0e14'/><polygon points='32,7 49,53 32,43 15,53' fill='%233fd0ff'/><polygon points='32,43 25,57 32,52 39,57' fill='%23ff9d3f'/></svg>">
+<style>
+  :root{
+    --bg:#0a0e14;
+    --bg2:#0f1420;
+    --panel:#121a28;
+    --border:#1f2e42;
+    --accent:#3fd0ff;
+    --accent2:#ff9d3f;
+    --text:#dbe6f0;
+    --muted:#7f93ab;
+    --argon:#3fa9ff;
+    --split:#ff4d4d;
+    --paranid:#c98bff;
+    --teladi:#c8d84c;
+    --terran:#3fffb0;
+    --boron:#3fe0ff;
+    --pirate:#999999;
+    --xenon:#ff6060;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:radial-gradient(ellipse at top, #101826 0%, #05070b 70%);
+    color:var(--text);
+    line-height:1.55;
+  }
+  header{
+    padding:60px 20px 40px;
+    text-align:center;
+    background:linear-gradient(180deg, rgba(63,208,255,0.08), transparent);
+    border-bottom:1px solid var(--border);
+  }
+  header h1{
+    font-size:2.6em;
+    margin:0;
+    letter-spacing:2px;
+    color:var(--accent);
+    text-shadow:0 0 20px rgba(63,208,255,0.4);
+  }
+  header p.sub{
+    color:var(--muted);
+    font-size:1.1em;
+    margin-top:10px;
+  }
+  .version-badge{
+    display:inline-block;
+    margin-top:18px;
+    padding:6px 18px;
+    border:1px solid var(--accent);
+    border-radius:20px;
+    color:var(--accent);
+    font-size:0.9em;
+    letter-spacing:1px;
+  }
+  .auth-buttons{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:20px;
+    flex-wrap:wrap;
+  }
+  .auth-btn{
+    padding:10px 24px;
+    border-radius:6px;
+    font-size:0.9em;
+    font-weight:600;
+    text-decoration:none;
+    letter-spacing:0.5px;
+    transition:0.2s;
+    border:1px solid var(--accent);
+  }
+  .auth-btn.login{
+    background:var(--accent);
+    color:#04121a;
+  }
+  .auth-btn.login:hover{
+    background:#6fdfff;
+  }
+  .auth-btn.register{
+    background:transparent;
+    color:var(--accent);
+  }
+  .auth-btn.register:hover{
+    background:rgba(63,208,255,0.1);
+  }
+  nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+    padding:20px;
+    background:var(--bg2);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:10;
+  }
+  nav a{
+    color:var(--text);
+    text-decoration:none;
+    font-size:0.85em;
+    padding:8px 14px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:var(--panel);
+    transition:0.2s;
+  }
+  nav a:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+  nav a.nav-active{
+    background:var(--accent);
+    color:#04121a;
+    border-color:var(--accent);
+    font-weight:600;
+  }
+  .nav-progress{
+    height:3px;
+    background:transparent;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:100;
+    width:100%;
+  }
+  .nav-progress-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--accent), var(--accent2));
+    transition:width 0.1s;
+  }
+
+  .float-btn{
+    position:fixed;
+    right:20px;
+    z-index:20;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#04121a;
+    border:none;
+    font-size:1.3em;
+    cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,0.4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:0.2s;
+  }
+  .float-btn:hover{
+    transform:scale(1.08);
+  }
+  #back-to-top{
+    bottom:24px;
+    opacity:0;
+    pointer-events:none;
+  }
+  #back-to-top.show{
+    opacity:1;
+    pointer-events:auto;
+  }
+  #random-tip-btn{
+    bottom:86px;
+    background:var(--accent2);
+    color:#2a1400;
+  }
+  .tip-popup{
+    position:fixed;
+    right:20px;
+    bottom:146px;
+    max-width:280px;
+    background:var(--panel);
+    border:1px solid var(--accent2);
+    border-radius:10px;
+    padding:14px 18px;
+    font-size:0.88em;
+    color:var(--text);
+    box-shadow:0 4px 20px rgba(0,0,0,0.5);
+    z-index:20;
+    display:none;
+  }
+  .tip-popup.show{
+    display:block;
+  }
+  .tip-popup b{
+    color:var(--accent2);
+  }
+  .tip-popup .tip-close{
+    float:right;
+    cursor:pointer;
+    color:var(--muted);
+    margin-left:8px;
+  }
+  main{
+    max-width:1050px;
+    margin:0 auto;
+    padding:40px 20px 80px;
+  }
+  section{
+    margin-bottom:60px;
+    scroll-margin-top:80px;
+  }
+  section h2{
+    font-size:1.7em;
+    color:var(--accent2);
+    border-bottom:2px solid var(--border);
+    padding-bottom:10px;
+    margin-bottom:25px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  section h2 .num{
+    color:var(--muted);
+    font-size:0.6em;
+    font-weight:normal;
+  }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 22px;
+    margin-bottom:16px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:16px;
+  }
+  .faction{
+    border-left:4px solid var(--argon);
+  }
+  .faction h3{
+    margin:0 0 4px;
+    font-size:1.05em;
+  }
+  .faction .abbr{
+    color:var(--muted);
+    font-weight:normal;
+    font-size:0.85em;
+  }
+  .faction .tag{
+    font-size:0.72em;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
+  .faction p{
+    margin:10px 0 0;
+    font-size:0.9em;
+    color:var(--text);
+  }
+  .fc-argon{border-left-color:var(--argon);}
+  .fc-split{border-left-color:var(--split);}
+  .fc-paranid{border-left-color:var(--paranid);}
+  .fc-teladi{border-left-color:var(--teladi);}
+  .fc-terran{border-left-color:var(--terran);}
+  .fc-boron{border-left-color:var(--boron);}
+  .fc-pirate{border-left-color:var(--pirate);}
+  .fc-xenon{border-left-color:var(--xenon);}
+
+  .group-title{
+    margin:34px 0 14px;
+    font-size:1em;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    color:var(--muted);
+    border-bottom:1px dashed var(--border);
+    padding-bottom:8px;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.9em;
+  }
+  th, td{
+    text-align:left;
+    padding:9px 12px;
+    border-bottom:1px solid var(--border);
+  }
+  th{
+    color:var(--accent);
+    font-weight:600;
+    background:rgba(63,208,255,0.05);
+  }
+  .tabpanel table th{
+    cursor:pointer;
+    user-select:none;
+    position:relative;
+  }
+  .tabpanel table th:hover{
+    color:#fff;
+  }
+  .tabpanel table th::after{
+    content:'⇅';
+    font-size:0.75em;
+    color:var(--muted);
+    margin-left:6px;
+  }
+  .tabpanel table th.sorted-asc::after{
+    content:'↑';
+    color:var(--accent);
+  }
+  .tabpanel table th.sorted-desc::after{
+    content:'↓';
+    color:var(--accent);
+  }
+  tr:hover td{
+    background:rgba(63,208,255,0.04);
+  }
+  tr.ship-hidden{
+    display:none;
+  }
+  .search-box{
+    width:100%;
+    padding:12px 16px;
+    margin-bottom:18px;
+    background:var(--bg2);
+    border:1px solid var(--border);
+    border-radius:8px;
+    color:var(--text);
+    font-size:0.95em;
+  }
+  .search-box:focus{
+    outline:none;
+    border-color:var(--accent);
+  }
+  .search-box::placeholder{
+    color:var(--muted);
+  }
+
+  /* Tabs für Schiffe */
+  .tabbar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:20px;
+  }
+  .tabbtn{
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:9px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:0.88em;
+    transition:0.2s;
+  }
+  .tabbtn:hover{
+    color:var(--text);
+    border-color:var(--accent);
+  }
+  .tabbtn.active{
+    background:var(--accent);
+    color:#04121a;
+    border-color:var(--accent);
+    font-weight:600;
+  }
+  .tabpanel{
+    display:none;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:20px;
+  }
+  .tabpanel.active{
+    display:block;
+  }
+  .tabpanel .desc{
+    color:var(--muted);
+    font-size:0.9em;
+    margin-bottom:16px;
+  }
+
+  .path-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:20px;
+  }
+  .path{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:22px;
+    text-align:center;
+  }
+  .path .icon{
+    font-size:2.2em;
+    margin-bottom:10px;
+  }
+  .path h3{
+    margin:0 0 10px;
+    color:var(--accent2);
+  }
+  .path ul{
+    text-align:left;
+    margin:0;
+    padding-left:20px;
+    color:var(--muted);
+    font-size:0.9em;
+  }
+
+  .dlc-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 22px;
+    margin-bottom:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .dlc-card .date{
+    font-size:0.8em;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .dlc-card h3{
+    margin:0 0 6px;
+  }
+  .dlc-card h3 a{
+    color:var(--accent);
+    text-decoration:none;
+  }
+  .dlc-card h3 a:hover{
+    text-decoration:underline;
+  }
+  .dlc-card p{
+    margin:0;
+    font-size:0.9em;
+    color:var(--text);
+    max-width:600px;
+  }
+
+  ul.plain{
+    padding-left:22px;
+  }
+  ul.plain li{
+    margin-bottom:8px;
+  }
+
+  .link-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 22px;
+    margin-bottom:16px;
+  }
+  .link-card a{
+    color:var(--accent);
+    font-weight:600;
+    word-break:break-all;
+    text-decoration:none;
+  }
+  .link-card a:hover{
+    text-decoration:underline;
+  }
+  .link-card p{
+    margin:8px 0 0;
+    color:var(--muted);
+    font-size:0.92em;
+  }
+
+  .note{
+    font-size:0.85em;
+    color:var(--muted);
+    border-left:3px solid var(--accent2);
+    padding:10px 16px;
+    background:rgba(255,157,63,0.05);
+    border-radius:0 6px 6px 0;
+    margin-top:14px;
+  }
+
+  .faq-item{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 20px;
+    margin-bottom:12px;
+  }
+  .faq-item summary{
+    cursor:pointer;
+    font-weight:600;
+    color:var(--accent);
+    list-style:none;
+  }
+  .faq-item summary::-webkit-details-marker{
+    display:none;
+  }
+  .faq-item summary::before{
+    content:'▸ ';
+    color:var(--accent2);
+  }
+  .faq-item[open] summary::before{
+    content:'▾ ';
+  }
+  .faq-item p{
+    margin:10px 0 0;
+    color:var(--text);
+    font-size:0.92em;
+  }
+
+  footer{
+    text-align:center;
+    padding:30px;
+    color:var(--muted);
+    font-size:0.85em;
+    border-top:1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>X4: FOUNDATIONS</h1>
+  <p class="sub">Das komplette Kompendium für Einsteiger, Piloten und Imperator-Anwärter</p>
+  <span class="version-badge">Aktueller Stand: Version 9.00 – "Empire Update" (10. Juni 2026)</span>
+</header>
+
+<nav id="main-nav">
+  <a href="#fraktionen" data-nav="fraktionen">Fraktionen</a>
+  <a href="#schiffe" data-nav="schiffe">Schiffe</a>
+  <a href="#kaufempfehlungen" data-nav="kaufempfehlungen">Kaufempfehlungen</a>
+  <a href="#lizenzen" data-nav="lizenzen">Lizenzen</a>
+  <a href="#blueprint" data-nav="blueprint">Blueprint-Strategie</a>
+  <a href="#diplomatie" data-nav="diplomatie">Diplomatie</a>
+  <a href="#universum" data-nav="universum">Universum</a>
+  <a href="#akademie" data-nav="akademie">Akademie</a>
+  <a href="#geld" data-nav="geld">Geld verdienen</a>
+  <a href="#waren" data-nav="waren">Warenkategorien</a>
+  <a href="#baustation" data-nav="baustation">Baustationen</a>
+  <a href="#terraforming" data-nav="terraforming">Terraforming</a>
+  <a href="#flotten" data-nav="flotten">Flotten &amp; Verteidigung</a>
+  <a href="#dlc" data-nav="dlc">DLCs</a>
+  <a href="#news" data-nav="news">Neuestes Update</a>
+  <a href="#story" data-nav="story">Story &amp; Anfang</a>
+  <a href="#timeline" data-nav="timeline">Chronologie</a>
+  <a href="#wege" data-nav="wege">Startwege</a>
+  <a href="#tasten" data-nav="tasten">Tastenkürzel</a>
+  <a href="#mods" data-nav="mods">Mods</a>
+  <a href="#glossar" data-nav="glossar">Glossar</a>
+  <a href="#achievements" data-nav="achievements">Achievements</a>
+  <a href="#faq" data-nav="faq">FAQ</a>
+  <a href="#links" data-nav="links">Links</a>
+</nav>
+
+<main>
+
+  <!-- ============ 01 FRAKTIONEN – EINZELN ============ -->
+  <section id="fraktionen">
+    <h2><span class="num">01</span> Alle Fraktionen (einzeln)</h2>
+    <p>X4: Foundations zählt mit allen DLCs rund 22 aktive Fraktionen. Hier jede einzeln aufgeführt, sortiert nach Volk/Gruppe:</p>
+
+    <div class="group-title">Menschen – Commonwealth</div>
+    <div class="grid">
+      <div class="card faction fc-argon">
+        <h3>Argon Federation <span class="abbr">(ARG)</span></h3>
+        <span class="tag">Menschlich · Hauptfraktion</span>
+        <p>Größte Menschheitsfraktion, entstanden aus abgeschnittenen Terraner-Siedlern. Ausgewogene Schiffe, breites Warenangebot, meist im Konflikt mit den Xenon.</p>
+      </div>
+      <div class="card faction fc-argon">
+        <h3>Antigone Republic <span class="abbr">(ANT)</span></h3>
+        <span class="tag">Menschlich · Argon-Abspaltung</span>
+        <p>Demokratische Abspaltung der Argon. Enge Allianz mit ARG, gemeinsame Militäroperationen gegen die Xenon.</p>
+      </div>
+      <div class="card faction fc-argon">
+        <h3>Hatikvah Free League <span class="abbr">(HAT)</span></h3>
+        <span class="tag">Menschlich · Unabhängig</span>
+        <p>Kleine, unabhängige Argon-Abspaltung, die für den Abbau von Handelsbeschränkungen kämpft. Zentral für die frühe Story ("Hatikvah Trade Revolution").</p>
+      </div>
+    </div>
+
+    <div class="group-title">Paranid</div>
+    <div class="grid">
+      <div class="card faction fc-paranid">
+        <h3>Godrealm der Paranid <span class="abbr">(PAR)</span></h3>
+        <span class="tag">Paranid · Theokratie</span>
+        <p>Religiös-feudale Paranid-Fraktion, die sich als wahre Hüter des Glaubens versteht. Im Bürgerkrieg mit der Holy Order.</p>
+      </div>
+      <div class="card faction fc-paranid">
+        <h3>Holy Order of the Pontifex <span class="abbr">(HOP)</span></h3>
+        <span class="tag">Paranid · Glaubensspaltung</span>
+        <p>Abspaltung des Godrealms mit eigener Auslegung des Paranid-Glaubens. Militärisch stark, oft im Krieg mit ARG und dem Godrealm.</p>
+      </div>
+      <div class="card faction fc-paranid">
+        <h3>Alliance of the Word <span class="abbr">(ALI)</span></h3>
+        <span class="tag">Paranid-nah · Wissenschaft</span>
+        <p>Kleine, friedliche Fraktion aus Gelehrten und Wissenschaftlern ohne eigene Sektoren. Gute alternative Bezugsquelle für Schiffe, falls der Ruf bei PAR/HOP schlecht ist.</p>
+      </div>
+    </div>
+
+    <div class="group-title">Teladi</div>
+    <div class="grid">
+      <div class="card faction fc-teladi">
+        <h3>Teladi Company <span class="abbr">(TEL)</span></h3>
+        <span class="tag">Teladi · Handelsimperium</span>
+        <p>Profitorientierte Reptilienfraktion, strukturiert wie ein Konzern. Freundlich zu fast allen, riesige Handelsflotten.</p>
+      </div>
+      <div class="card faction fc-teladi">
+        <h3>Ministry of Finance <span class="abbr">(MIN)</span></h3>
+        <span class="tag">Teladi · Polizei/Militär</span>
+        <p>Militärischer und polizeilicher Arm der Teladi Company, ohne eigene Produktion – wirtschaftlich komplett von TEL abhängig.</p>
+      </div>
+    </div>
+
+    <div class="group-title">Split</div>
+    <div class="grid">
+      <div class="card faction fc-split">
+        <h3>Zyarth Patriarchat <span class="abbr">(ZYA)</span></h3>
+        <span class="tag">Split · Kriegerisch</span>
+        <p>Größte Split-Fraktion nach dem Gate-Shutdown. Aggressiv, schnelle Schiffe, einzige Fraktion mit Mk4-Kampftriebwerken.</p>
+      </div>
+      <div class="card faction fc-split">
+        <h3>Free Families <span class="abbr">(FRF)</span></h3>
+        <span class="tag">Split · Rebellen</span>
+        <p>Split-Familien, die sich der Herrschaft Zyarths widersetzen. Zentrale Story-Fraktion des "Free Families Conflict Plot".</p>
+      </div>
+      <div class="card faction fc-split">
+        <h3>Fallen Families <span class="abbr">(FAF)</span></h3>
+        <span class="tag">Split · Piraten</span>
+        <p>Split-Piraten, die mit Raptor-Trägern und Rattlesnake-Zerstörern Handelsschiffe der Commonwealth-Fraktionen überfallen.</p>
+      </div>
+    </div>
+
+    <div class="group-title">Terraner</div>
+    <div class="grid">
+      <div class="card faction fc-terran">
+        <h3>Terran Protectorate <span class="abbr">(TER)</span></h3>
+        <span class="tag">Terraner · Militärisch</span>
+        <p>Nachfolger von USC und ATF, verteidigt das Sol-System und führt einen kompromisslosen Krieg gegen die Xenon. Technologisch am weitesten fortgeschritten.</p>
+      </div>
+      <div class="card faction fc-terran">
+        <h3>Segaris Pioneers <span class="abbr">(PIO)</span></h3>
+        <span class="tag">Terraner · Kolonisten</span>
+        <p>Terranische Flüchtlinge, die außerhalb des Sol-Systems eine neue Heimat aufgebaut haben. Freundlich, aber vorsichtig gegenüber TER.</p>
+      </div>
+    </div>
+
+    <div class="group-title">Boron</div>
+    <div class="grid">
+      <div class="card faction fc-boron">
+        <h3>Königreich der Boron <span class="abbr">(BOR)</span></h3>
+        <span class="tag">Boron · Diplomatisch</span>
+        <p>Aquatische, pazifistisch geprägte Fraktion unter Königin Polypheides. Enge Freundschaft mit ARG, Konflikte mit den Split.</p>
+      </div>
+      <div class="card faction fc-boron">
+        <h3>The Provinces Adrift <span class="abbr">(BOP)</span></h3>
+        <span class="tag">Boron · Splitterprovinz</span>
+        <p>Von der Königsfamilie abgeschnittene Boron-Provinzen unter einem gewählten "Royal Steward", bis zur Wiedervereinigung mit dem Königreich.</p>
+      </div>
+    </div>
+
+    <div class="group-title">Piraten &amp; Gesetzlose</div>
+    <div class="grid">
+      <div class="card faction fc-pirate">
+        <h3>Scale Plate Pact <span class="abbr">(SCA)</span></h3>
+        <span class="tag">Piraten</span>
+        <p>Organisierte Piratenallianz, dauerhaft auf niedrigem Ruf gesperrt. Quelle für Schwarzmarktware und Kopfgeld-Ziele.</p>
+      </div>
+      <div class="card faction fc-pirate">
+        <h3>Duke's Buccaneers <span class="abbr">(BUC)</span></h3>
+        <span class="tag">Piraten</span>
+        <p>Piratenfraktion rund um den "Duke", mit eigenen Beute-Stationen und Schmuggelrouten.</p>
+      </div>
+      <div class="card faction fc-pirate">
+        <h3>Vigor Syndicate <span class="abbr">(VIG)</span></h3>
+        <span class="tag">Piraten · Tides of Avarice</span>
+        <p>Argon-nahe Piratenfraktion aus Tides of Avarice mit auffälligem, punkigem Stil und eigenen Schiffen wie der Barbarossa.</p>
+      </div>
+      <div class="card faction fc-pirate">
+        <h3>Riptide Rakers <span class="abbr">(RIP)</span></h3>
+        <span class="tag">Piraten · Tides of Avarice</span>
+        <p>Zweite neue Fraktion aus Tides of Avarice, Plünderer und Schrottsammler in den gesetzlosen Außenbezirken.</p>
+      </div>
+      <div class="card faction fc-pirate">
+        <h3>Yaki <span class="abbr">(YAK)</span></h3>
+        <span class="tag">Piraten · Terraner-nah</span>
+        <p>Verstecktes Piraten-Syndikat mit Wurzeln bei den Terranern, bekannt für eigene Ermittlungs-Storyline ("Yaki Investigation Plot").</p>
+      </div>
+      <div class="card faction fc-pirate">
+        <h3>Quettanauts <span class="abbr">(QUE)</span></h3>
+        <span class="tag">Unabhängig</span>
+        <p>Kleine, unabhängige Gruppe mit eigenem Hintergrund – meist neutral gegenüber dem Spieler.</p>
+      </div>
+    </div>
+
+    <div class="group-title">Erzfeinde</div>
+    <div class="grid">
+      <div class="card faction fc-xenon">
+        <h3>Xenon <span class="abbr">(XEN)</span></h3>
+        <span class="tag">KI · Dauerhaft feindlich</span>
+        <p>Mechanische Nachfahren alter Terraformer-Schiffe. Für immer auf -30 Ruf gesperrt – Krieg gegen alle ist die einzige Beziehung.</p>
+      </div>
+      <div class="card faction fc-xenon">
+        <h3>Kha'ak <span class="abbr">(KHK)</span></h3>
+        <span class="tag">Insektoide Alien-Rasse</span>
+        <p>Insektoide Hive-Rasse unbekannten Ursprungs, die alle anderen Völker angreift. Ebenfalls dauerhaft feindlich.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 SCHIFFE – TABS ============ -->
+  <section id="schiffe">
+    <h2><span class="num">02</span> Alle Schiffe (einzeln, nach Fraktion/Volk)</h2>
+    <p>Schiffs-Baupläne gehören jeweils zu einem Volk (ARG/ANT teilen sich z. B. dieselben Schiffe in unterschiedlichem Lack). Wähle unten einen Tab, um die komplette Liste zu sehen. Tipp: Tabellenköpfe anklicken zum Sortieren.</p>
+
+    <input type="text" id="ship-search" class="search-box" placeholder="🔍 Schiff oder Klasse suchen (z. B. 'Zerstörer', 'Katana', 'XL')...">
+
+    <div class="tabbar">
+      <button class="tabbtn active" data-tab="t-argon">Argon / Antigone</button>
+      <button class="tabbtn" data-tab="t-paranid">Paranid</button>
+      <button class="tabbtn" data-tab="t-teladi">Teladi</button>
+      <button class="tabbtn" data-tab="t-split">Split</button>
+      <button class="tabbtn" data-tab="t-terran">Terraner / Pioneers</button>
+      <button class="tabbtn" data-tab="t-boron">Boron</button>
+      <button class="tabbtn" data-tab="t-xenon">Xenon &amp; Kha'ak</button>
+      <button class="tabbtn" data-tab="t-piraten">Piraten &amp; Sonstige</button>
+    </div>
+
+    <div id="t-argon" class="tabpanel active">
+      <div class="desc">Baustil: robust und vielseitig. Gebaut von Argon Federation (ARG) &amp; Antigone Republic (ANT).</div>
+      <table>
+        <thead><tr><th>Schiff</th><th>Klasse</th><th>Größe</th></tr></thead>
+        <tbody>
+          <tr><td>Discoverer</td><td>Späher</td><td>S</td></tr>
+          <tr><td>Callisto</td><td>Kurier</td><td>S</td></tr>
+          <tr><td>Courier</td><td>Kurier / Miner (Mineral)</td><td>S</td></tr>
+          <tr><td>Elite</td><td>Jäger</td><td>S</td></tr>
+          <tr><td>Nova</td><td>Jäger</td><td>S</td></tr>
+          <tr><td>Eclipse</td><td>Schwerer Jäger (ARG-exklusiv)</td><td>S</td></tr>
+          <tr><td>Quasar</td><td>Schwerer Jäger (ARG-exklusiv)</td><td>S</td></tr>
+          <tr><td>Cerberus</td><td>Fregatte</td><td>M</td></tr>
+          <tr><td>Minotaur</td><td>Kanonenboot</td><td>M</td></tr>
+          <tr><td>Ides</td><td>Transporter</td><td>M</td></tr>
+          <tr><td>Mercury</td><td>Transporter</td><td>M</td></tr>
+          <tr><td>Drill</td><td>Miner (Mineral)</td><td>M</td></tr>
+          <tr><td>Sunder</td><td>Miner (Gas)</td><td>M</td></tr>
+          <tr><td>Magnetar</td><td>Miner (Gas/Mineral)</td><td>L</td></tr>
+          <tr><td>Envoy</td><td>Tarn-Kriegsschiff (Envoy-Klasse)</td><td>M</td></tr>
+          <tr><td>Incarcatura</td><td>Frachter</td><td>L</td></tr>
+          <tr><td>Mokosi</td><td>Frachter</td><td>L</td></tr>
+          <tr><td>Shuyaku</td><td>Frachter</td><td>L</td></tr>
+          <tr><td>Sonra</td><td>Frachter</td><td>L</td></tr>
+          <tr><td>Veles</td><td>Frachter</td><td>L</td></tr>
+          <tr><td>Behemoth / Behemoth E</td><td>Zerstörer</td><td>L</td></tr>
+          <tr><td>Colossus / Colossus E</td><td>Träger</td><td>XL</td></tr>
+          <tr><td>Mammoth</td><td>Baustation-Errichter</td><td>XL</td></tr>
+          <tr><td>Nomad</td><td>Versorger (Auxiliary)</td><td>XL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="t-paranid" class="tabpanel">
+      <div class="desc">Baustil: schwer gepanzert, wuchtig. Godrealm (PAR) nutzt "Vanguard"-Varianten, Holy Order (HOP) die "Sentinel"-Varianten derselben Schiffe.</div>
+      <table>
+        <thead><tr><th>Schiff</th><th>Klasse</th><th>Größe</th></tr></thead>
+        <tbody>
+          <tr><td>Pegasus</td><td>Späher</td><td>S</td></tr>
+          <tr><td>Perseus</td><td>Jäger</td><td>S</td></tr>
+          <tr><td>Ares</td><td>Schwerer Jäger</td><td>S</td></tr>
+          <tr><td>Theseus</td><td>Jäger</td><td>S</td></tr>
+          <tr><td>Demeter</td><td>Transporter</td><td>M</td></tr>
+          <tr><td>Hermes</td><td>Transporter</td><td>M</td></tr>
+          <tr><td>Plutus</td><td>Miner (Gas/Mineral)</td><td>M</td></tr>
+          <tr><td>Gorgon</td><td>Fregatte</td><td>M</td></tr>
+          <tr><td>Odysseus E</td><td>Zerstörer</td><td>L</td></tr>
+          <tr><td>Zeus / Zeus E</td><td>Träger</td><td>XL</td></tr>
+          <tr><td>Atlas / Atlas E</td><td>Versorger (Auxiliary)</td><td>XL</td></tr>
+          <tr><td>Hercules</td><td>Baustation-Errichter</td><td>XL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="t-teladi" class="tabpanel">
+      <div class="desc">Baustil: effizient, günstig, oft blumen-/pilzförmig. Teladi Company (TEL) nutzt "Vanguard", Ministry of Finance (MIN) die "Sentinel"-Varianten.</div>
+      <table>
+        <thead><tr><th>Schiff</th><th>Klasse</th><th>Größe</th></tr></thead>
+        <tbody>
+          <tr><td>Guillemot</td><td>Späher</td><td>S</td></tr>
+          <tr><td>Kestrel</td><td>Späher</td><td>S</td></tr>
+          <tr><td>Buzzard</td><td>Jäger</td><td>S</td></tr>
+          <tr><td>Falcon</td><td>Jäger</td><td>S</td></tr>
+          <tr><td>Magpie</td><td>Kurier / Miner (Mineral)</td><td>S</td></tr>
+          <tr><td>Manorina</td><td>Miner (Gas/Mineral)</td><td>M</td></tr>
+          <tr><td>Manticore</td><td>Schlepper (Tug)</td><td>M</td></tr>
+          <tr><td>Osprey</td><td>Fregatte</td><td>M</td></tr>
+          <tr><td>Peregrine</td><td>Bomber / Kanonenboot</td><td>M</td></tr>
+          <tr><td>Tern</td><td>Transporter</td><td>M</td></tr>
+          <tr><td>Vulture</td><td>Transporter</td><td>M</td></tr>
+          <tr><td>Crane / Crane E</td><td>Miner</td><td>L</td></tr>
+          <tr><td>Heron / Heron E</td><td>Frachter</td><td>L</td></tr>
+          <tr><td>Pelican / Pelican E</td><td>Frachter</td><td>L</td></tr>
+          <tr><td>Phoenix / Phoenix E</td><td>Zerstörer</td><td>L</td></tr>
+          <tr><td>Condor</td><td>Träger</td><td>XL</td></tr>
+          <tr><td>Albatross</td><td>Baustation-Errichter</td><td>XL</td></tr>
+          <tr><td>Stork</td><td>Versorger (Auxiliary)</td><td>XL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="t-split" class="tabpanel">
+      <div class="desc">Baustil: schnell, aggressiv, wenig Schild. Zyarth Patriarchat (ZYA) und Free Families (FRF) teilen sich die meisten Modelle.</div>
+      <table>
+        <thead><tr><th>Schiff</th><th>Klasse</th><th>Größe</th></tr></thead>
+        <tbody>
+          <tr><td>Jaguar</td><td>Späher</td><td>S</td></tr>
+          <tr><td>Asp</td><td>Jäger</td><td>S</td></tr>
+          <tr><td>Mamba</td><td>Jäger</td><td>S</td></tr>
+          <tr><td>Chimera</td><td>Schwerer Jäger (ZYA-exklusiv)</td><td>S</td></tr>
+          <tr><td>Tuatara</td><td>Kurier / Miner (Mineral)</td><td>S</td></tr>
+          <tr><td>Alligator</td><td>Miner (Gas/Mineral)</td><td>M</td></tr>
+          <tr><td>Wyvern</td><td>Miner (Gas/Mineral)</td><td>L</td></tr>
+          <tr><td>Boa</td><td>Transporter</td><td>M</td></tr>
+          <tr><td>Cobra</td><td>Fregatte (ZYA-exklusiv)</td><td>M</td></tr>
+          <tr><td>Dragon / Dragon Raider</td><td>Korvette</td><td>M</td></tr>
+          <tr><td>Buffalo</td><td>Frachter</td><td>L</td></tr>
+          <tr><td>Rattlesnake</td><td>Zerstörer</td><td>L</td></tr>
+          <tr><td>Elephant</td><td>Baustation-Errichter</td><td>XL</td></tr>
+          <tr><td>Monitor</td><td>Versorger (Auxiliary)</td><td>XL</td></tr>
+          <tr><td>Raptor</td><td>Träger</td><td>XL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="t-terran" class="tabpanel">
+      <div class="desc">Baustil: hochtechnologisch, weiß lackiert ("Solset"). Terran Protectorate (TER) und Segaris Pioneers (PIO) teilen sich die Basis-Schiffe, TER hat exklusive Militärschiffe.</div>
+      <table>
+        <thead><tr><th>Schiff</th><th>Klasse</th><th>Größe</th></tr></thead>
+        <tbody>
+          <tr><td>Rapier</td><td>Späher</td><td>S</td></tr>
+          <tr><td>Frog</td><td>Kurier</td><td>S</td></tr>
+          <tr><td>Nimcha</td><td>Späher / Kurier</td><td>S</td></tr>
+          <tr><td>Kukri</td><td>Jäger</td><td>S</td></tr>
+          <tr><td>Gladius</td><td>Schwerer Jäger (TER-exklusiv)</td><td>S</td></tr>
+          <tr><td>Cutlass</td><td>Jäger (Terraformer-Ära)</td><td>S</td></tr>
+          <tr><td>Xperimental Shuttle</td><td>Einzigartiger Shuttle</td><td>S</td></tr>
+          <tr><td>Kopis</td><td>Miner (Mineral)</td><td>M</td></tr>
+          <tr><td>Bolo</td><td>Miner (Gas/Mineral)</td><td>M</td></tr>
+          <tr><td>Baldric</td><td>Frachter</td><td>L</td></tr>
+          <tr><td>Okinawa</td><td>Frachter</td><td>L</td></tr>
+          <tr><td>Hokkaido</td><td>Miner (Gas/Mineral)</td><td>L</td></tr>
+          <tr><td>Falx</td><td>Fregatte</td><td>M</td></tr>
+          <tr><td>Jian</td><td>Kanonenboot / Gunship</td><td>M</td></tr>
+          <tr><td>Katana</td><td>Korvette</td><td>M</td></tr>
+          <tr><td>Odachi</td><td>Korvette (Terraformer-Ära)</td><td>M</td></tr>
+          <tr><td>Osaka</td><td>Zerstörer</td><td>L</td></tr>
+          <tr><td>Sapporo</td><td>Zerstörer (Terraformer-Ära)</td><td>L</td></tr>
+          <tr><td>Syn</td><td>Zerstörer (ATF)</td><td>L</td></tr>
+          <tr><td>Asgard</td><td>Schlachtschiff (ATF, einzigartig)</td><td>XL</td></tr>
+          <tr><td>Tokyo</td><td>Träger</td><td>XL</td></tr>
+          <tr><td>Kyushu</td><td>Baustation-Errichter</td><td>XL</td></tr>
+          <tr><td>Honshu</td><td>Versorger (Auxiliary)</td><td>XL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="t-boron" class="tabpanel">
+      <div class="desc">Baustil: organisch, aquatisch. Königreich der Boron (BOR), seit Kingdom End spielbar.</div>
+      <table>
+        <thead><tr><th>Schiff</th><th>Klasse</th><th>Größe</th></tr></thead>
+        <tbody>
+          <tr><td>Piranha</td><td>Späher</td><td>S</td></tr>
+          <tr><td>Irukandji</td><td>Superscout (schnellstes Schiff im Spiel)</td><td>S</td></tr>
+          <tr><td>Mako</td><td>Jäger</td><td>S</td></tr>
+          <tr><td>Barracuda</td><td>Schwerer Jäger</td><td>S</td></tr>
+          <tr><td>Terrapin</td><td>Kurier</td><td>S</td></tr>
+          <tr><td>Dolphin</td><td>Transporter</td><td>M</td></tr>
+          <tr><td>Porpoise</td><td>Miner (Gas/Mineral)</td><td>M</td></tr>
+          <tr><td>Grouper</td><td>Miner (Mineral)</td><td>S</td></tr>
+          <tr><td>Rorqual</td><td>Miner (Gas/Mineral)</td><td>L</td></tr>
+          <tr><td>Thresher</td><td>Kanonenboot</td><td>M</td></tr>
+          <tr><td>Hydra / Hydra Regal</td><td>Korvette / Superkorvette</td><td>M</td></tr>
+          <tr><td>Sturgeon</td><td>Frachter</td><td>L</td></tr>
+          <tr><td>Ray</td><td>Zerstörer</td><td>L</td></tr>
+          <tr><td>Guppy</td><td>Leichter Träger</td><td>XL</td></tr>
+          <tr><td>Shark</td><td>Träger</td><td>XL</td></tr>
+          <tr><td>Walrus</td><td>Baustation-Errichter</td><td>XL</td></tr>
+          <tr><td>Orca</td><td>Versorger (Auxiliary)</td><td>XL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="t-xenon" class="tabpanel">
+      <div class="desc">Xenon- und Kha'ak-Schiffe sind nicht regulär kaufbar, können aber gehackt, geplündert oder (bei einigen Modellen seit 7.0) erbeutet und geflogen werden.</div>
+      <table>
+        <thead><tr><th>Bezeichnung</th><th>Klasse</th><th>Größe</th></tr></thead>
+        <tbody>
+          <tr><td>Xenon N</td><td>Späher / leichter Jäger (Schwarm-Taktik)</td><td>S</td></tr>
+          <tr><td>Xenon M</td><td>Schwerer Jäger</td><td>S</td></tr>
+          <tr><td>Xenon F</td><td>Abfangjäger</td><td>S</td></tr>
+          <tr><td>Xenon P / PE</td><td>Korvette</td><td>M</td></tr>
+          <tr><td>Xenon H</td><td>Zerstörer / Drohnenträger</td><td>L</td></tr>
+          <tr><td>Xenon K</td><td>Schwerer Zerstörer (XL)</td><td>XL</td></tr>
+          <tr><td>Xenon I</td><td>Schlachtschiff-Klasse, eines der stärksten Schiffe im Spiel</td><td>XL</td></tr>
+          <tr><td>Kha'ak Interceptor</td><td>Jäger</td><td>S</td></tr>
+          <tr><td>Kha'ak Cluster</td><td>Leichtes Kriegsschiff</td><td>M</td></tr>
+          <tr><td>Kha'ak Destroyer</td><td>Zerstörer</td><td>L</td></tr>
+          <tr><td>Kha'ak Queen's Guard</td><td>Kapitalschiff-Eskorte</td><td>XL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="t-piraten" class="tabpanel">
+      <div class="desc">Piratenfraktionen (SCA, BUC, VIG, RIP, YAK, FAF) fliegen meist umlackierte "Raider"-Varianten der regulären Rassen-Schiffe (z. B. Dragon Raider, Nemesis Raider, Cerberus Sentinel Raider), ergänzt um einzigartige Modelle:</div>
+      <table>
+        <thead><tr><th>Schiff</th><th>Fraktion / Herkunft</th><th>Größe</th></tr></thead>
+        <tbody>
+          <tr><td>Barbarossa</td><td>Vigor Syndicate (VIG) – Hybrid aus Kriegs- und Frachtschiff, Tides of Avarice</td><td>L</td></tr>
+          <tr><td>Yacht</td><td>Zivil/Pirat – luxuriöses Einzelschiff, Tides of Avarice</td><td>S</td></tr>
+          <tr><td>Diverse "Raider"-Varianten</td><td>Umgebaute Split-, Argon- und Paranid-Schiffe in Piratenlackierung</td><td>S–L</td></tr>
+        </tbody>
+      </table>
+      <div class="note">Die genaue Verfügbarkeit hängt vom Ruf bei der jeweiligen Piratenfraktion und den aktiven DLCs ab.</div>
+    </div>
+
+    <div class="note">Schiffsklassen gelten übergreifend: S (klein, Scouts/Jäger), M (mittel, Korvetten/Frachter), L (groß, Frachter/Zerstörer), XL (Träger/Kapitalschiffe).</div>
+  </section>
+
+  <!-- ============ NEW: KAUFEMPFEHLUNGEN ============ -->
+  <section id="kaufempfehlungen">
+    <h2><span class="num">03</span> Kaufempfehlungen – "Bestes Schiff für..."</h2>
+    <p>Kurze, budgetbewusste Einschätzungen für typische Einsteigerfragen (Details können sich mit Ruf/DLCs ändern):</p>
+    <table>
+      <thead><tr><th>Bedarf</th><th>Empfehlung</th><th>Warum</th></tr></thead>
+      <tbody>
+        <tr><td>Bestes Einsteiger-Frachtschiff</td><td>Argon Mercury / Teladi Vulture</td><td>Günstig, robust, leicht verfügbar, gute Grundlage für den ersten Handelsmanager</td></tr>
+        <tr><td>Bestes frühes Mining-Schiff</td><td>Argon Drill / Teladi Magpie</td><td>Preiswert, ausreichend Erz-Kapazität für die erste eigene Produktionskette</td></tr>
+        <tr><td>Bester früher Zerstörer</td><td>Argon Behemoth</td><td>Günstigster Zerstörer im Spiel, viele S-Docks, gut für erste Kapitalschiff-Erfahrung</td></tr>
+        <tr><td>Bester Einsteiger-Jäger</td><td>Argon Nova / Split Mamba</td><td>Ausgewogen bzw. schnell, günstig zu ersetzen, ideal zum Kampf-Rang farmen</td></tr>
+        <tr><td>Bestes Aufklärungsschiff</td><td>Boron Irukandji</td><td>Schnellstes Schiff im Spiel, ideal zum Erkunden und für Long-Range-Scans</td></tr>
+        <tr><td>Bester Träger fürs Mid-Game</td><td>Split Raptor</td><td>Enorme Zahl an S/M-Docks und Türmen für den Preis</td></tr>
+        <tr><td>Bestes High-End-Kapitalschiff</td><td>Terran Asgard</td><td>Stärkste Einzelwaffe im Spiel, sehr widerstandsfähig – erfordert aber hohen Terraner-Ruf</td></tr>
+        <tr><td>Bestes Schiff für Enter-Aktionen</td><td>Argon Cerberus (mit Marine-Crew)</td><td>Ausreichend Crew-Kapazität, gute Grundausstattung für Boarding-Operationen</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Diese Einschätzungen sind grobe Richtwerte für den Einstieg – mit steigendem Ruf und aktiven DLCs eröffnen sich viele weitere, teils bessere Alternativen (siehe Schiffstabellen weiter oben).</div>
+  </section>
+
+  <!-- ============ 03 LIZENZEN ============ -->
+  <section id="lizenzen">
+    <h2><span class="num">04</span> Lizenz-System erklärt</h2>
+    <p>Um bei einer Fraktion bestimmte Schiffe, Ausrüstung oder Baupläne zu kaufen, braucht man die passende Lizenz. Lizenzen hängen direkt am Ruf (Reputation) bei der jeweiligen Fraktion:</p>
+
+    <table>
+      <thead><tr><th>Lizenz</th><th>Ab Ruf</th><th>Was sie freischaltet</th></tr></thead>
+      <tbody>
+        <tr><td>Allgemeine Nutzungslizenz</td><td>0 (Standard)</td><td>Zivile S/M-Schiffe kaufen, an Stationen andocken und handeln</td></tr>
+        <tr><td>Handelslizenz</td><td>0–10</td><td>Handel zu besseren Konditionen, Zugriff auf mehr Warenlisten</td></tr>
+        <tr><td>Militärschiff-Lizenz (★)</td><td>+10</td><td>Kampf-Schiffe der Klasse S/M kaufen</td></tr>
+        <tr><td>Kapitalschiff-Lizenz</td><td>+20</td><td>L- und XL-Schiffe kaufen (Zerstörer, Träger, Schlachtschiffe)</td></tr>
+        <tr><td>Militär-Ausrüstungslizenz</td><td>+10 bis +20</td><td>Fraktionseigene Waffen, Schilde und Triebwerke für Kampfschiffe</td></tr>
+        <tr><td>Baustation-Modul-Lizenz</td><td>+10 bis +20</td><td>Baupläne für Wharf-/Equipment-Dock-/Shipyard-Module</td></tr>
+        <tr><td>Erweiterte Modul-Lizenz</td><td>+20</td><td>Exklusive Stationsbaupläne der Fraktion</td></tr>
+        <tr><td>Handelsabo (Trade Offer Subscription)</td><td>käuflich</td><td>Dauerhaft aktuelle Preise aller Stationen der Fraktion einsehen</td></tr>
+        <tr><td>Polizeilizenz</td><td>variiert</td><td>Erlaubt das Verfolgen/Bestrafen von Kriminellen in Fraktionsraum ohne Rufverlust</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">Wichtig: Ruf steigt nicht linear, sondern S-förmig – von 0 auf +20 zu kommen dauert deutlich länger als man denkt, und die letzten Punkte bis +30 sind am zähsten. Ruf verbessert man am schnellsten über Missionen, Handel und das Töten von Kriminellen/Xenon in der jeweiligen Fraktion.</div>
+  </section>
+
+  <!-- ============ NEW: BLUEPRINT-STRATEGIE ============ -->
+  <section id="blueprint">
+    <h2><span class="num">05</span> Spar-/Blueprint-Strategie</h2>
+    <p>Baupläne (Blueprints) bestimmen, was man in eigenen Werften/Stationen bauen kann. Drei Wege, um daran zu kommen – mit Vor- und Nachteilen:</p>
+    <div class="grid">
+      <div class="card">
+        <b>💰 Kaufen</b>
+        <p>Einfachster Weg: Bauplan direkt beim Fraktionsvertreter kaufen, sobald genug Ruf vorhanden ist. Teuer, aber schnell und ohne Risiko.</p>
+      </div>
+      <div class="card">
+        <b>🕵️ Hacken</b>
+        <p>Datenknoten an Stationen hacken, um Baupläne kostenlos zu erhalten. Braucht ein Hack-fähiges Schiff/Drohne und etwas Übung, spart aber viel Geld.</p>
+      </div>
+      <div class="card">
+        <b>🤝 Diplomatie</b>
+        <p>Über das Diplomatie-System (Botschaft, Agenten) Baupläne von befreundeten Fraktionen als Verhandlungsergebnis erhalten – gut integrierbar in laufende Diplomatie-Missionen.</p>
+      </div>
+    </div>
+    <div class="note">Spar-Tipp: Zuerst die Baupläne für Module kaufen, die man dauerhaft braucht (Produktionsmodule für die eigene Wirtschaft), Schiffs-Blueprints eher hacken oder über Diplomatie holen, da man sie seltener sofort braucht.</div>
+  </section>
+
+  <!-- ============ 04 DIPLOMATIE ============ -->
+  <section id="diplomatie">
+    <h2><span class="num">06</span> Diplomatie-System</h2>
+    <p>Seit dem kostenlosen Update 8.00 gibt es ein eigenes Diplomatie-Menü (Taste <b>N</b>), mit dem man aktiv Politik zwischen Fraktionen betreiben kann. Es basiert auf drei Bausteinen:</p>
+
+    <div class="grid">
+      <div class="card">
+        <b>🏛️ Botschaft im Hauptquartier</b>
+        <p>Im eigenen Spielerhauptquartier (SHQ) schaltet man einen Botschaftsraum frei. Dort kann man Diplomaten befreundeter Fraktionen einladen und so direkten Kontakt zu Fraktionsvertretern in der ganzen Galaxie halten.</p>
+      </div>
+      <div class="card">
+        <b>🕵️ Agenten</b>
+        <p>Neue anstellbare NPC-Klasse, spezialisiert auf Verhandlung oder Spionage. Werden einem Schiff zugewiesen und auf Einsätze geschickt: Beziehungen verhandeln, feindliche Schiffe ausspionieren oder heimlich Unruhe stiften.</p>
+      </div>
+      <div class="card">
+        <b>🌐 Diplomatische Einmischung</b>
+        <p>Man kann aktiv die Beziehungen zwischen NPC-Fraktionen beeinflussen – Allianzen, Handelspartner und Lieferketten verschieben sich dadurch dynamisch. Ergebnis: wechselnde Allianzen, Kriege, Waffenstillstände oder neuer Zugang zu strategischen Ressourcen.</p>
+      </div>
+    </div>
+    <div class="note">Es gibt außerdem einen "Protokoll Null"-Chaos-Modus, der zufällige, wiederkehrende Ereignisse zwischen Fraktionen auslöst – für alle, die eine noch unvorhersehbarere Galaxie wollen.</div>
+  </section>
+
+  <!-- ============ 05 UNIVERSUM ============ -->
+  <section id="universum">
+    <h2><span class="num">07</span> Sektorkarte / Universum-Übersicht</h2>
+    <p>Grobe Orientierung, wer wo im X-Universum sitzt (Himmelsrichtungen beziehen sich auf die Ingame-Karte):</p>
+    <div class="grid">
+      <div class="card faction fc-argon"><b>Zentrum</b><p>Argon Federation &amp; Antigone Republic – das "Herzland" rund um Argon Prime, angrenzend an fast alle anderen Völker.</p></div>
+      <div class="card faction fc-teladi"><b>Süd-Osten</b><p>Teladi Company &amp; Ministry of Finance – ausgedehntes Handelsgebiet mit vielen Sektoren.</p></div>
+      <div class="card faction fc-paranid"><b>Osten</b><p>Godrealm der Paranid &amp; Holy Order of the Pontifex – im Bürgerkrieg gegeneinander verstrickt.</p></div>
+      <div class="card faction fc-split"><b>Norden</b><p>Zyarth Patriarchat &amp; Free Families – Grenzgebiet zu großen Xenon-Vorkommen ("Galactic Choke Points").</p></div>
+      <div class="card faction fc-terran"><b>Sol-System (separat)</b><p>Terran Protectorate &amp; Segaris Pioneers – eigenständiges System, nur über bestimmte Tore/Superhighways erreichbar.</p></div>
+      <div class="card faction fc-boron"><b>Süd-Westen</b><p>Königreich der Boron – abgelegene, aquatische Sektoren, erst über die Kingdom-End-Storyline zugänglich.</p></div>
+      <div class="card faction fc-xenon"><b>Verstreut</b><p>Xenon-Sektoren liegen verteilt zwischen allen Fraktionsgebieten, oft an Randzonen und "toten" Systemen.</p></div>
+      <div class="card faction fc-pirate"><b>Außenbezirke</b><p>Piratenfraktionen (SCA, VIG, RIP, BUC, YAK) operieren in gesetzlosen Rand- und Grenzsektoren abseits der Haupthandelsrouten.</p></div>
+    </div>
+    <div class="note">Für eine exakte, interaktive Karte mit allen Sektornamen empfiehlt sich die Karte auf Quantum Anomaly (siehe Community-Links unten) – die wird laufend an neue Updates angepasst.</div>
+  </section>
+
+  <!-- ============ 06 AKADEMIE ============ -->
+  <section id="akademie">
+    <h2><span class="num">08</span> Akademie – Für Anfänger, Normale und Profis</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 style="color:var(--argon)">🟢 Anfänger</h3>
+        <ul class="plain">
+          <li>Alle Basis-Tutorials im Spielmenü durchspielen (Flugschule, Handel, Bauen)</li>
+          <li>Start mit "Terran Cadet" – gilt als bestes Einsteiger-Szenario mit geführter Story</li>
+          <li>Erst ein Schiff fliegen lernen, bevor man eine Flotte aufbaut</li>
+          <li>Autopilot und Wegpunkte nutzen, bis man Handsteuerung sicher beherrscht</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--accent2)">🟡 Normale Spieler</h3>
+        <ul class="plain">
+          <li>Erste eigene Station bauen und Produktionsketten verstehen</li>
+          <li>Handelsaufträge automatisieren (Handelsmanager auf Schiffen)</li>
+          <li>Kleine Flotte aufbauen und Piloten mit Rängen ausbilden</li>
+          <li>Diplomatie- und Reputationssystem gezielt nutzen</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--split)">🔴 Profis</h3>
+        <ul class="plain">
+          <li>Komplexe geschlossene Wirtschaftskreisläufe (Closed-Loop-Produktion) bauen</li>
+          <li>Flottentaktik, Formationen und Kapitalschiff-Manöver optimieren</li>
+          <li>Sektoren erobern und eigene Fraktionspolitik betreiben</li>
+          <li>Modding, Scripting und eigene Szenarien / Custom-Starts erstellen</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 GELD ============ -->
+  <section id="geld">
+    <h2><span class="num">09</span> Wie man Geld verdient</h2>
+    <div class="grid">
+      <div class="card"><b>Handel</b><p>Waren zwischen Stationen kaufen und teurer verkaufen – manuell oder automatisiert per Handelsmanager.</p></div>
+      <div class="card"><b>Minenbetrieb</b><p>Erze und Gase abbauen und an Stationen verkaufen oder selbst weiterverarbeiten.</p></div>
+      <div class="card"><b>Stationsbau</b><p>Eigene Produktionsstationen errichten und Überschüsse automatisiert verkaufen – die stabilste Langzeit-Einnahmequelle.</p></div>
+      <div class="card"><b>Missionen</b><p>Fracht-, Passagier-, Kampf- und Kriegsmissionen über die Missionstafel oder das Kommunikationssystem annehmen.</p></div>
+      <div class="card"><b>Schiffe kapern</b><p>Gegnerische Piloten zur Aufgabe zwingen und ihr Schiff übernehmen – kostenlose Flottenerweiterung.</p></div>
+      <div class="card"><b>Schrott &amp; Recycling</b><p>Wracks einsammeln und über Recycling-Stationen (v.a. mit Tides of Avarice) zu Geld machen.</p></div>
+      <div class="card"><b>Hacking &amp; Bauplan-Diebstahl</b><p>Fremde Stationen hacken, um Baupläne oder Daten zu erlangen und eigene Produktion zu erweitern.</p></div>
+      <div class="card"><b>Kriegsabonnements</b><p>Fraktionen im Krieg unterstützen und dafür laufend bezahlt werden.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ NEW: WARENKATEGORIEN ============ -->
+  <section id="waren">
+    <h2><span class="num">10</span> Warenkategorien-Übersicht</h2>
+    <p>Alle Waren im Spiel lassen sich grob in vier Kategorien einteilen:</p>
+    <div class="grid">
+      <div class="card">
+        <b>🪨 Rohstoffe</b>
+        <p>Direkt abgebaut oder gesammelt: Erz, Silizium, Eis, Methan, Wasserstoff, Wasser (Boron), Nividium (selten, hochwertig).</p>
+      </div>
+      <div class="card">
+        <b>⚙️ Zwischenprodukte</b>
+        <p>Erste Verarbeitungsstufe: Legierungen, Siliziumwafer, Energiezellen, Kunststoffe, Grafen – Grundlage für fast alle Endprodukte.</p>
+      </div>
+      <div class="card">
+        <b>🚀 Endprodukte</b>
+        <p>Schiffsteile, Hüllenteile, Waffenkomponenten, Antriebe, Schilde – werden meist direkt in Werften oder für Ausrüstung verbraucht.</p>
+      </div>
+      <div class="card">
+        <b>🚫 Illegale/Sonderwaren</b>
+        <p>Spice, Space Weed, Stimulanzien u.ä. – je nach Fraktion legal oder illegal, oft besonders profitabel, aber riskant (Scans, Beschlagnahmung).</p>
+      </div>
+      <div class="card">
+        <b>🍽️ Nahrungsmittel</b>
+        <p>Versorgen die Bevölkerung auf Stationen/Habitaten (z. B. Sojabohnen, Fleisch, Getreide) – nötig, damit Personal nicht abwandert.</p>
+      </div>
+      <div class="card">
+        <b>💊 Medizin/Droge (grau)</b>
+        <p>Medikamente und ähnliche Spezialwaren, teils an bestimmte Fraktionsgesetze gebunden – vor dem Transport Gesetzeslage der Zielfraktion prüfen.</p>
+      </div>
+    </div>
+    <div class="note">Tipp: Die vollständige, interaktive Produktionskette für jede Ware zeigt der x4prodchart.com-Link weiter unten im Abschnitt "Community-Links".</div>
+  </section>
+
+  <!-- ============ 08 BAUSTATION-GUIDE ============ -->
+  <section id="baustation">
+    <h2><span class="num">11</span> Baustation-Guide (Grundlagen)</h2>
+    <p>So plant man seine erste eigene Produktionsstation, Schritt für Schritt:</p>
+    <div class="grid">
+      <div class="card">
+        <b>1. Ware wählen</b>
+        <p>Eine gefragte Ware aussuchen, die in der Umgebung noch selten produziert wird (Karte → Preisvergleich zeigt Angebot/Nachfrage pro Sektor).</p>
+      </div>
+      <div class="card">
+        <b>2. Produktionskette prüfen</b>
+        <p>Über die Produktionsketten-Ansicht (Encyclopedia) sehen, welche Rohstoffe die Endware braucht – z. B. Erz → Legierungen → Schiffsteile.</p>
+      </div>
+      <div class="card">
+        <b>3. Standort wählen</b>
+        <p>Sektor mit guter Rohstoffversorgung (Asteroidenfelder, Sonneneinstrahlung für Solarkraft) und möglichst sicherer Lage wählen.</p>
+      </div>
+      <div class="card">
+        <b>4. Module platzieren</b>
+        <p>Produktionsmodul(e) + Lagermodule + mindestens 1 Andockmodul + Habitat-Modul für Belegschaft + Verteidigungsmodul einplanen.</p>
+      </div>
+      <div class="card">
+        <b>5. Versorgung sichern</b>
+        <p>Eigene Miner/Frachter zur Rohstoffversorgung zuweisen oder per Handelsabo/NPC-Handel beziehen, bis die Kette steht.</p>
+      </div>
+      <div class="card">
+        <b>6. Verkauf automatisieren</b>
+        <p>Stationsmanager einstellen und Verkaufspreis/-priorität festlegen – danach läuft der Handel automatisch weiter.</p>
+      </div>
+    </div>
+    <div class="note">Faustregel für Einsteiger: erst eine einzelne, einfache Produktionskette (z. B. nur Energiezellen) bauen und verstehen, bevor man komplexe geschlossene Kreisläufe mit mehreren Endprodukten plant.</div>
+  </section>
+
+  <!-- ============ NEW: TERRAFORMING ============ -->
+  <section id="terraforming">
+    <h2><span class="num">12</span> Terraforming-Guide</h2>
+    <p>Seit dem kostenlosen Update 4.0 (zusammen mit Cradle of Humanity) gibt es das Terraforming-Feature – ein Endgame-System, mit dem man Planeten über wirtschaftliche Investitionen langfristig verändert.</p>
+    <div class="grid">
+      <div class="card"><b>Freischalten</b><p>Terraforming-Missionen (z. B. "Memory of Profits") annehmen, um Zugriff auf das Terraforming-Menü eines Planeten zu erhalten.</p></div>
+      <div class="card"><b>Umgebungswerte</b><p>Das Menü zeigt Umweltwerte des Planeten (Temperatur, Atmosphäre, Wasser, Bewohnbarkeit) und die aktuellen Missionsziele.</p></div>
+      <div class="card"><b>Projekte</b><p>Zwölf Projektkategorien wie Energie, Cleanup, Wasser, Biosphäre, Nahrung, Wohnraum – jedes Projekt kostet Rohstoffe, die per Transportdrohnen vom eigenen Hauptquartier geliefert werden.</p></div>
+      <div class="card"><b>Belohnungen</b><p>Abgeschlossene Terraforming-Missionen bringen spürbare Vorteile: höhere Bevölkerungs-/Arbeitskräfte-Nachschubrate, reduzierte Piraterie in der Region oder neue Handelsmärkte (z. B. für Nividium).</p></div>
+    </div>
+    <div class="note">Terraforming lohnt sich erst mit solider Wirtschaftsmacht – man braucht eigene Fabrikationsbuchten am Hauptquartier, um genug Transportdrohnen für den Materialnachschub zu bauen. Nichts für den ganz frühen Spielstand.</div>
+  </section>
+
+  <!-- ============ 09 FLOTTEN & VERTEIDIGUNG ============ -->
+  <section id="flotten">
+    <h2><span class="num">13</span> Flotten-Formationen &amp; Verteidigungstipps</h2>
+
+    <div class="group-title">Formationen</div>
+    <div class="grid">
+      <div class="card"><b>Kugel (Sphere)</b><p>Rundum-Schutz für ein zentrales Schiff (z. B. Träger) – gut gegen Angriffe aus mehreren Richtungen.</p></div>
+      <div class="card"><b>Keil (Wedge)</b><p>Angriffsformation mit Spitze nach vorne – konzentriert Feuerkraft auf ein Ziel.</p></div>
+      <div class="card"><b>Linie (Line)</b><p>Breite Front, gut zum Abriegeln von Gates oder Korridoren.</p></div>
+      <div class="card"><b>Planet</b><p>Eskorten kreisen um das Leitschiff – Standard für Trägerbegleitung.</p></div>
+    </div>
+
+    <div class="group-title">Sektorverteidigung</div>
+    <ul class="plain">
+      <li><b>Laser-Türme (Laser Towers):</b> Günstige, stationäre Verteidigung an Gates/Highways, gut gegen kleinere Bedrohungen.</li>
+      <li><b>Verteidigungsstationen:</b> Eigene Militärstation mit vielen Plasma-Turmgeschützen – wirkungsvoll gegen Xenon-Kapitalschiffe, da hohe Trefferleistung wichtiger ist als Zielgeschwindigkeit.</li>
+      <li><b>Patrouillen-Befehl:</b> Zerstörer/Fregatten-Gruppen auf "Sektor verteidigen" setzen, damit sie automatisch auf Bedrohungen reagieren.</li>
+      <li><b>Subkommandanten-Struktur:</b> Kleinere Gruppen (z. B. 1 Zerstörer + 4 Jäger) einem Träger unterstellen – vereinfacht Befehle für große Flotten enorm.</li>
+      <li><b>Frühwarnung:</b> Satelliten an Grenz-Gates platzieren, um anrückende Xenon-/Piraten-Flotten frühzeitig zu sehen.</li>
+    </ul>
+    <div class="note">Wichtig: Kapitalschiffe ohne Eskorte sind anfällig für Enterversuche und Torpedos – nie L/XL-Schiffe komplett ungeschützt patrouillieren lassen.</div>
+  </section>
+
+  <!-- ============ 10 DLC – JETZT MIT KLICKBAREN LINKS ============ -->
+  <section id="dlc">
+    <h2><span class="num">14</span> Alle DLCs</h2>
+
+    <div class="dlc-card">
+      <div>
+        <h3><a href="https://store.steampowered.com/app/1133000/X4_Split_Vendetta/" target="_blank">Split Vendetta</a></h3>
+        <p>Erste große Erweiterung. Bringt die Split-Fraktionen (Zyarth Patriarchat &amp; Free Families) mit eigener Wirtschaft, neuen Schiffen und einem Bürgerkriegs-Plot.</p>
+      </div>
+      <div class="date">März 2020</div>
+    </div>
+
+    <div class="dlc-card">
+      <div>
+        <h3><a href="https://store.steampowered.com/app/1288460/X4_Wiege_der_Menschheit/" target="_blank">Cradle of Humanity</a></h3>
+        <p>Die Terraner kehren zurück. Neues Sonnensystem um die Erde, eigene geschlossene Wirtschaft, Terran Protectorate &amp; Segaris Pioneers, starke Story-Missionen.</p>
+      </div>
+      <div class="date">März 2021</div>
+    </div>
+
+    <div class="dlc-card">
+      <div>
+        <h3><a href="https://store.steampowered.com/app/1701060/X4_Gezeiten_der_Habgier/" target="_blank">Tides of Avarice</a></h3>
+        <p>Piraten-Setting mit den Fraktionen Vigor Syndicate und Riptide Rakers, neuem Sternensystem mit besonderer Sonnen-Mechanik und ausgebautem Recycling-System.</p>
+      </div>
+      <div class="date">2022</div>
+    </div>
+
+    <div class="dlc-card">
+      <div>
+        <h3><a href="https://store.steampowered.com/app/1990040/X4_Kingdom_End/" target="_blank">Kingdom End</a></h3>
+        <p>Rückkehr der Boron. Aquatische Schiffe, eigene Sektoren und der Story-Plot rund um die Wiedervereinigung der Boron-Königin mit der Galaxis.</p>
+      </div>
+      <div class="date">April 2023</div>
+    </div>
+
+    <div class="dlc-card">
+      <div>
+        <h3><a href="https://store.steampowered.com/app/2700340/X4_Timelines/" target="_blank">Timelines</a></h3>
+        <p>Eigenständiger Missionsmodus mit eigener Storyline ("Nodus" &amp; "Terminus"), der wichtige Ereignisse aus verschiedenen Epochen des X-Universums erlebbar macht.</p>
+      </div>
+      <div class="date">Juni 2024</div>
+    </div>
+
+    <div class="dlc-card">
+      <div>
+        <h3><a href="https://store.steampowered.com/app/3419300/X4_HyperionPaket/" target="_blank">Hyperion Pack (Mini-DLC)</a></h3>
+        <p>Bringt die legendäre Hyperion aus X3 zurück ins X4-Universum als spielbares Schiff.</p>
+      </div>
+      <div class="date">Mini-DLC</div>
+    </div>
+
+    <div class="dlc-card">
+      <div>
+        <h3><a href="https://store.steampowered.com/app/3778100/X4_EmissrPaket/" target="_blank">Envoy Pack (Mini-DLC)</a></h3>
+        <p>Fügt die Envoy hinzu, ein auf Tarnung spezialisiertes M-Klasse-Kriegsschiff mit begehbarem Innenraum, freischaltbar über eine eigene Missionskette.</p>
+      </div>
+      <div class="date">Mini-DLC</div>
+    </div>
+
+    <div class="note">Zusätzlich gibt es die "Community of Planets"-Sammlung, die Basisspiel + alle großen Erweiterungen bündelt.</div>
+  </section>
+
+  <!-- ============ 06 NEUESTES UPDATE ============ -->
+  <section id="news">
+    <h2><span class="num">15</span> Neuestes Update</h2>
+    <div class="card">
+      <h3><a href="https://store.steampowered.com/news/app/392160/view/678497276169028943" target="_blank" style="color:var(--accent); text-decoration:none;">Ankündigung: Änderungen an den Mindestanforderungen (1. Juli 2026)</a></h3>
+      <p style="margin-top:10px;">Egosoft hat angekündigt, die Grafik-API der Engine auf <b>Vulkan 1.4</b> anzuheben, um Performance und Weiterentwicklung des Spiels langfristig zu verbessern. Dieser Schritt ist für das <b>nächste große Update nach Version 9.00</b> geplant. Dadurch werden sich in Kürze auch die <b>minimalen GPU-Anforderungen</b> von X4: Foundations ändern.</p>
+      <div class="note">Genaue neue Mindestanforderungen und der Termin des Updates standen zum Zeitpunkt der Ankündigung noch nicht fest – Details gibt's im verlinkten Steam-News-Post.</div>
+    </div>
+  </section>
+
+  <!-- ============ 07 STORY ============ -->
+  <section id="story">
+    <h2><span class="num">16</span> Anfangs-Hauptstory (Beispiele)</h2>
+    <p>Je nach gewähltem Spielstart gibt es unterschiedliche frühe Story-Einstiege. Ein typisches Beispiel:</p>
+    <ul class="plain">
+      <li><b>Hatikvah Trade Revolution:</b> Früher Haupt-Handlungsstrang, bei dem man sich mit der Hatikvah Free League verbündet und ihr zur Unabhängigkeit verhilft.</li>
+      <li><b>Beitritt zu einer Handels- bzw. Speditionsfraktion:</b> Bei mehreren Starts (z. B. Trader-Starts) beginnt die Story damit, sich einer Handelsgilde oder Frachterfraktion anzuschließen, um erste Aufträge und Ruf zu sammeln.</li>
+      <li><b>Player-Headquarters-Plot:</b> Führt praktisch bei jedem Start früh zum eigenen Hauptquartier, das als Basis für weitere Fraktionsplots dient.</li>
+      <li><b>DLC-Plots:</b> Mit aktiven Erweiterungen schalten sich zusätzliche frühe Handlungsstränge frei, etwa der Split-Konflikt (Split Vendetta) oder die Terraner-Untersuchung (Cradle of Humanity).</li>
+    </ul>
+    <div class="note">Der genaue Einstieg hängt stark vom gewählten Spielstart ab – jeder Start hat eigene Startbedingungen, Fraktionszugehörigkeit und teils eigene Einstiegsmissionen.</div>
+  </section>
+
+  <!-- ============ NEW: CHRONOLOGIE ============ -->
+  <section id="timeline">
+    <h2><span class="num">17</span> Timeline / Chronologie der X-Reihe</h2>
+    <p>X4: Foundations ist Teil einer langen Serie. Kurzer Überblick für Lore-Interessierte:</p>
+    <table>
+      <thead><tr><th>Jahr</th><th>Titel</th></tr></thead>
+      <tbody>
+        <tr><td>1999</td><td>X: Beyond the Frontier – der erste Teil der Serie</td></tr>
+        <tr><td>2000</td><td>X-Tension – erste Erweiterung</td></tr>
+        <tr><td>2003</td><td>X2: The Threat</td></tr>
+        <tr><td>2005</td><td>X3: Reunion</td></tr>
+        <tr><td>2008</td><td>X3: Terran Conflict</td></tr>
+        <tr><td>2011</td><td>X3: Albion Prelude</td></tr>
+        <tr><td>2013</td><td>X3: Farnham's Legacy (Erweiterung) &amp; X Rebirth</td></tr>
+        <tr><td>2018</td><td>X Rebirth VR Edition &amp; X4: Foundations (Release)</td></tr>
+        <tr><td>2020–2026</td><td>X4: Foundations wird laufend um DLCs und kostenlose Updates erweitert (siehe Abschnitt "DLCs")</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Man muss die Vorgänger nicht kennen, um X4 zu verstehen – die Story ist eigenständig. Für Lore-Fans lohnt sich aber ein Blick zurück, viele Fraktionen und Ereignisse (z. B. der Jump-Gate-Shutdown) bauen auf der Historie der Serie auf.</div>
+  </section>
+
+  <!-- ============ 07 STARTWEGE ============ -->
+  <section id="wege">
+    <h2><span class="num">18</span> Die 3 Startwege</h2>
+    <div class="path-grid">
+      <div class="path">
+        <div class="icon">⚔️</div>
+        <h3>Richtung Militär</h3>
+        <ul>
+          <li>Start als Kampfpilot einer Fraktion</li>
+          <li>Fokus auf Kampfrang und Flottenaufbau</li>
+          <li>Frühe Kriegsmissionen für Ruf und Geld</li>
+        </ul>
+      </div>
+      <div class="path">
+        <div class="icon">⛏️</div>
+        <h3>Richtung Miner</h3>
+        <ul>
+          <li>Start mit Mining-Schiff oder Fokus auf Rohstoffe</li>
+          <li>Aufbau erster Produktionsstationen</li>
+          <li>Solide, risikoarme Wirtschaftsgrundlage</li>
+        </ul>
+      </div>
+      <div class="path">
+        <div class="icon">💰</div>
+        <h3>Richtung Händler</h3>
+        <ul>
+          <li>Start mit Frachter, Fokus auf Handelsrouten</li>
+          <li>Beitritt zu Handelsgilden möglich</li>
+          <li>Schnellstes frühes Kapitalwachstum</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="group-title">Vergleich auf einen Blick</div>
+    <table>
+      <thead><tr><th>Kriterium</th><th>⚔️ Militär</th><th>⛏️ Miner</th><th>💰 Händler</th></tr></thead>
+      <tbody>
+        <tr><td>Startschwierigkeit</td><td>Mittel–Hoch</td><td>Niedrig</td><td>Niedrig–Mittel</td></tr>
+        <tr><td>Geld-Tempo am Anfang</td><td>Langsam (Reparaturkosten)</td><td>Mittel, stetig</td><td>Am schnellsten</td></tr>
+        <tr><td>Risiko</td><td>Hoch (Schiffsverlust)</td><td>Niedrig</td><td>Niedrig–Mittel (Piraten)</td></tr>
+        <tr><td>Reputationsaufbau</td><td>Über Kriegsmissionen</td><td>Über Handel/Lieferungen</td><td>Über Handel &amp; Verträge</td></tr>
+        <tr><td>Guter Einstieg für...</td><td>Kampf- &amp; Flottenfans</td><td>Ruhige, planvolle Spieler</td><td>Wirtschafts-/Empire-Builder</td></tr>
+        <tr><td>Typisches Endziel</td><td>Große Kampfflotte</td><td>Rohstoff-Imperium</td><td>Handelsnetzwerk / Station-Komplexe</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ 14 TASTENKÜRZEL ============ -->
+  <section id="tasten">
+    <h2><span class="num">19</span> Tastenkürzel-Übersicht</h2>
+    <p>Die wichtigsten Standard-Tastenkürzel (in den Optionen unter "Bedienelemente" frei anpassbar):</p>
+    <table>
+      <thead><tr><th>Taste</th><th>Funktion</th></tr></thead>
+      <tbody>
+        <tr><td>M</td><td>Sektorkarte öffnen</td></tr>
+        <tr><td>N</td><td>Diplomatie-Menü öffnen</td></tr>
+        <tr><td>F1</td><td>Enzyklopädie / Hilfe</td></tr>
+        <tr><td>I</td><td>Objekt-/Eigentumsinformationen anzeigen</td></tr>
+        <tr><td>Shift + 1</td><td>Reisemodus umschalten</td></tr>
+        <tr><td>Shift + 2</td><td>Scan-Modus umschalten</td></tr>
+        <tr><td>Shift + A</td><td>Autopilot umschalten</td></tr>
+        <tr><td>Pause</td><td>Spiel pausieren (Menüs bleiben bedienbar)</td></tr>
+        <tr><td>Linksklick (gehalten)</td><td>Ziel anvisieren / Interaktionsmenü öffnen</td></tr>
+        <tr><td>Mausrad</td><td>Zoom in Karten- und Kameraansicht</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Für die vollständige, garantiert aktuelle Liste immer im Spiel unter Optionen → Bedienelemente nachsehen – dort lässt sich auch alles frei umbelegen.</div>
+  </section>
+
+  <!-- ============ 15 MOD-EMPFEHLUNGEN ============ -->
+  <section id="mods">
+    <h2><span class="num">20</span> Mod-Empfehlungen</h2>
+    <div class="grid">
+      <div class="card">
+        <b>VRO (Vanilla Rebalance Overhaul)</b>
+        <p>Siehe Community-Links unten – überarbeitet Kampfwerte von Schiffen und Ausrüstung für mehr taktische Tiefe.</p>
+      </div>
+      <div class="card">
+        <b>More Generic Missions (kuertee)</b>
+        <p>Erhöht die Anzahl gleichzeitig verfügbarer Missionen pro Sektor deutlich über das Basisspiel-Limit hinaus – gut gegen "Mission-Flaute".</p>
+      </div>
+      <div class="card">
+        <b>UI Extensions</b>
+        <p>Beliebte Sammlung von Menü-Erweiterungen, die zusätzliche Infos (z. B. Distanzen, Erweiterte Statistiken) in bestehende Spielmenüs einblendet.</p>
+      </div>
+      <div class="card">
+        <b>Interworlds (Total Conversion)</b>
+        <p>Große Total-Conversion-Mods verwandeln X4 komplett in ein anderes Setting (z. B. Star-Wars-Thema) – für alle, die nach hunderten Stunden Abwechslung suchen.</p>
+      </div>
+    </div>
+    <div class="note">Mods immer über den Steam Workshop oder Nexus Mods installieren und vor jedem großen Update (wie 9.0) auf Kompatibilität prüfen – inkompatible Mods können Spielstände beschädigen.</div>
+  </section>
+
+  <!-- ============ 16 GLOSSAR ============ -->
+  <section id="glossar">
+    <h2><span class="num">21</span> Glossar</h2>
+    <p>Die wichtigsten Begriffe für den Einstieg, kurz erklärt:</p>
+    <table>
+      <thead><tr><th>Begriff</th><th>Bedeutung</th></tr></thead>
+      <tbody>
+        <tr><td>SETA</td><td>Zeitraffer-Funktion, beschleunigt die Spielzeit für lange Reisen und Wartezeiten</td></tr>
+        <tr><td>Wharf</td><td>Werft für S/M/L-Schiffe einer Fraktion</td></tr>
+        <tr><td>Shipyard</td><td>Werft für XL-Schiffe (Kapitalschiffe)</td></tr>
+        <tr><td>Equipment Dock</td><td>Station zum Kaufen/Ausrüsten von Waffen, Schilden, Triebwerken – keine neuen Schiffe</td></tr>
+        <tr><td>Blueprint (Bauplan)</td><td>Freischaltung, um ein Schiff/Modul/Bauteil selbst in eigenen Werften zu bauen</td></tr>
+        <tr><td>Reputation (Ruf)</td><td>Beziehungswert zu einer Fraktion, bestimmt Zugang zu Lizenzen und Preisen</td></tr>
+        <tr><td>Handelsmanager</td><td>KI-Piloten-Auftrag, der ein Schiff automatisiert Handel betreiben lässt</td></tr>
+        <tr><td>Stationsmanager</td><td>NPC, der eine Station automatisch verwaltet (Produktion, Verkauf, Nachschub)</td></tr>
+        <tr><td>Wharf-/Werft-Lizenz</td><td>Siehe Abschnitt "Lizenz-System" weiter oben</td></tr>
+        <tr><td>PHQ</td><td>Player Headquarters – das eigene Hauptquartier des Spielers</td></tr>
+        <tr><td>Closed-Loop-Produktion</td><td>Geschlossener Wirtschaftskreislauf, bei dem eine Stationskomplex-Kette alle benötigten Rohstoffe selbst herstellt</td></tr>
+        <tr><td>Sector Highway / Superhighway</td><td>Schnellstraßen innerhalb bzw. zwischen Sektoren für schnellere Reisen ohne Sprung</td></tr>
+        <tr><td>Long Range Scan</td><td>Scanfunktion, um Anomalien, Wracks oder versteckte Objekte im Sektor zu orten</td></tr>
+        <tr><td>Travel Drive</td><td>Reiseantrieb für schnelles Fliegen über große Distanzen (kein Kampfmodus)</td></tr>
+        <tr><td>Boost</td><td>Kurzzeitiger Geschwindigkeitsschub im Kampf-/Normalmodus</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ 13 ACHIEVEMENTS ============ -->
+  <section id="achievements">
+    <h2><span class="num">22</span> Steam-Achievements</h2>
+    <p>X4: Foundations bietet über <b>170 Steam-Achievements</b> inklusive aller DLC-Erfolge. Beispiele aus verschiedenen Kategorien:</p>
+    <div class="grid">
+      <div class="card"><b>Handel</b><p>Handelsrang "Entrepreneur" bzw. "X-TREME" erreichen.</p></div>
+      <div class="card"><b>Kampf</b><p>Kampfrang "Colonel" bzw. "X-TREME" erreichen, ein Xenon-Kapitalschiff zerstören.</p></div>
+      <div class="card"><b>Aufbau</b><p>10 Stationen errichten, eine Milliarde Credits ansammeln.</p></div>
+      <div class="card"><b>Erkundung</b><p>Alle Sektoren entdecken, durch eine Anomalie reisen.</p></div>
+      <div class="card"><b>Story / DLC</b><p>Erfolge wie "Case Closed" (Cradle of Humanity), "Darkness Lifted" (Kingdom End) oder "Yottanaut" (Timelines).</p></div>
+      <div class="card"><b>Sammeln</b><p>20 Schiffe kapern, 33 Lock-Boxen öffnen, 99 Container einsammeln.</p></div>
+    </div>
+    <div class="note">Vollständige, laufend aktualisierte Listen findest du auf Steam selbst oder auf Community-Seiten wie TrueSteamAchievements bzw. der X4-Foundations-Wiki (Fandom).</div>
+  </section>
+
+  <!-- ============ 14 FAQ ============ -->
+  <section id="faq">
+    <h2><span class="num">23</span> Häufige Fragen (FAQ)</h2>
+
+    <details class="faq-item">
+      <summary>Welcher Spielstart ist am besten für Einsteiger?</summary>
+      <p>"Terran Cadet" gilt als bester Einstieg – geführte Story, mächtige Startausrüstung und man lernt nebenbei Kampf, Handel und Basiswissen.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Muss ich alle DLCs kaufen, um das Spiel zu verstehen?</summary>
+      <p>Nein. Das Grundspiel ist komplett eigenständig spielbar. DLCs erweitern Fraktionen, Schiffe und Story, sind aber nicht notwendig, um das Kernspiel zu genießen.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Warum passt eine Waffe/ein Schild nicht in mein Schiff?</summary>
+      <p>Ausrüstung ist in Kompatibilitätsklassen unterteilt (Standard/Advanced bei Commonwealth-Völkern, High Energy exklusiv bei Terranern). Seit Update 9.0 ist "Advanced" der einheitliche Standard für fast alle Commonwealth- und Terraner-Schiffe.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie bekomme ich Zugang zu Kampf- oder Kapitalschiffen einer Fraktion?</summary>
+      <p>Ruf bei der Fraktion aufbauen (Handel, Missionen, Kriminelle bekämpfen). Ab +10 Ruf gibt's die Militärlizenz, ab +20 zusätzlich die Kapitalschiff-Lizenz. Details siehe Abschnitt "Lizenz-System".</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was ist der schnellste Weg, um am Anfang Geld zu verdienen?</summary>
+      <p>Handel mit dem Handelsmanager automatisieren und nebenbei Missionen von der Missionstafel annehmen. Stationsbau lohnt sich erst, wenn genug Startkapital vorhanden ist.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Kann ich die Story eines Spielstarts verpassen oder falsch machen?</summary>
+      <p>Die meisten Plots pausieren einfach, wenn Voraussetzungen fehlen, und können später fortgesetzt werden. Manche Entscheidungen (z. B. im Split-Konflikt) sind aber endgültig und beeinflussen, welche Fraktion am Ende gewinnt.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie finde ich heraus, wo eine bestimmte Fraktion Schiffe verkauft?</summary>
+      <p>Über die Ingame-Karte lässt sich nach Wharfs/Shipyards der jeweiligen Fraktion filtern. Alternativ helfen Community-Seiten wie Roguey's X4 Site oder Quantum Anomaly mit genauen Sektor-Standorten.</p>
+    </details>
+  </section>
+
+  <!-- ============ 15 LINKS ============ -->
+  <section id="links">
+    <h2><span class="num">24</span> Nützliche Community-Links</h2>
+
+    <div class="link-card">
+      <a href="https://www.egosoft.com/games/x4/info_de.php" target="_blank">Egosoft – Offizielle X4: Foundations Infoseite</a>
+      <p>Die offizielle deutschsprachige Spieleseite von Egosoft mit Beschreibung, Features und Hintergrundinfos direkt vom Entwickler.</p>
+    </div>
+
+    <div class="link-card">
+      <a href="https://store.steampowered.com/app/392160/X4_Foundations/" target="_blank">X4: Foundations – Steam-Shop (Base Game)</a>
+      <p>Die offizielle Steam-Store-Seite des Grundspiels mit allen Kaufoptionen, Systemanforderungen und Bundles.</p>
+    </div>
+
+    <div class="link-card">
+      <a href="https://steamcommunity.com/app/392160/" target="_blank">Steam Community Hub</a>
+      <p>Zentrale Anlaufstelle auf Steam mit News, Screenshots, Diskussionen und Links zu Guides und Workshop.</p>
+    </div>
+
+    <div class="link-card">
+      <a href="https://steamcommunity.com/app/392160/workshop/" target="_blank">Steam Workshop</a>
+      <p>Mods, Erweiterungen und Community-Inhalte für X4: Foundations – von kleinen Anpassungen bis zu großen Overhaul-Mods.</p>
+    </div>
+
+    <div class="link-card">
+      <a href="https://steamcommunity.com/app/392160/guides/" target="_blank">Steam Guides</a>
+      <p>Von der Community geschriebene Guides zu allen Themen – Einsteiger-Tipps, Wirtschaft, Kampf, Achievements und mehr.</p>
+    </div>
+
+    <div class="link-card">
+      <a href="https://sites.google.com/view/vrowiki/Home?authuser=0" target="_blank">VRO-Wiki (sites.google.com)</a>
+      <p>Wiki zum beliebten VRO-Mod ("Vanilla Rebalance Overhaul"), der Kampfsystem und Werte von Schiffen und Bauteilen überarbeitet, um Gefechte vielfältiger, herausfordernder und weniger spielerzentriert zu gestalten.</p>
+    </div>
+
+    <div class="link-card">
+      <a href="https://www.qsna.eu/" target="_blank">Quantum Anomaly (qsna.eu)</a>
+      <p>Ursprünglich eine Fanseite für EVE Online, mittlerweile mit eigener Karte sowie Schiffs- und Ressourcen-Übersichten speziell für X4.</p>
+    </div>
+
+    <div class="link-card">
+      <a href="https://www.youtube.com/channel/UCyPxAjBo3LLfC-xystjarEA" target="_blank">Captain Collins (YouTube)</a>
+      <p>YouTube-Kanal mit zahlreichen X4-Guides, u. a. zu Flottenmanagement und Stationsbau – sehenswert für alle Erfahrungsstufen.</p>
+    </div>
+
+    <div class="link-card">
+      <a href="https://x4prodchart.com/" target="_blank">X4 Production Chart (x4prodchart.com)</a>
+      <p>Übersichtliche, mehrstufige Produktionsketten-Grafik. Beim Überfahren einer Ware werden Verwendung und benötigte Ressourcen angezeigt.</p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  X4: Foundations Kompendium · Stand Version 9.00 "Empire Update" (Juni 2026) · Zusammengestellt von Nico AKA Schniecken
+</footer>
+
+<div class="nav-progress"><div class="nav-progress-bar" id="nav-progress-bar"></div></div>
+
+<div class="tip-popup" id="tip-popup">
+  <span class="tip-close" id="tip-close">✕</span>
+  <b>💡 Pro-Tipp:</b>
+  <p id="tip-text" style="margin:8px 0 0;"></p>
+</div>
+
+<button class="float-btn" id="random-tip-btn" title="Zufalls-Tipp">💡</button>
+<button class="float-btn" id="back-to-top" title="Nach oben">↑</button>
+
+<script>
+document.querySelectorAll('.tabbtn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var target = btn.getAttribute('data-tab');
+    document.querySelectorAll('.tabbtn').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelectorAll('.tabpanel').forEach(function(p){ p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById(target).classList.add('active');
+  });
+});
+
+// Suchfeld: filtert Zeilen in ALLEN Schiffstabellen gleichzeitig
+var shipSearch = document.getElementById('ship-search');
+if (shipSearch) {
+  shipSearch.addEventListener('input', function(){
+    var query = shipSearch.value.trim().toLowerCase();
+    document.querySelectorAll('.tabpanel table tbody tr').forEach(function(row){
+      var text = row.textContent.toLowerCase();
+      row.classList.toggle('ship-hidden', query.length > 0 && !text.includes(query));
+    });
+    // Wenn gesucht wird, automatisch alle Tabs anzeigen, damit man Treffer aus jedem Volk sieht
+    document.querySelectorAll('.tabpanel').forEach(function(p){
+      if (query.length > 0) {
+        var hasVisible = Array.from(p.querySelectorAll('tbody tr')).some(function(r){ return !r.classList.contains('ship-hidden'); });
+        p.style.display = hasVisible ? 'block' : 'none';
+      } else {
+        p.style.display = '';
+        p.classList.remove('active');
+      }
+    });
+    if (query.length === 0) {
+      document.querySelector('.tabbtn.active').classList.add('active');
+      var activeBtn = document.querySelector('.tabbtn.active');
+      if (activeBtn) document.getElementById(activeBtn.getAttribute('data-tab')).classList.add('active');
+    }
+  });
+}
+
+// Sortierbare Tabellen: Klick auf Tabellenkopf sortiert die Zeilen
+document.querySelectorAll('.tabpanel table').forEach(function(table){
+  var ths = table.querySelectorAll('th');
+  ths.forEach(function(th, colIndex){
+    th.addEventListener('click', function(){
+      var tbody = table.querySelector('tbody');
+      var rows = Array.from(tbody.querySelectorAll('tr'));
+      var asc = !th.classList.contains('sorted-asc');
+      ths.forEach(function(t){ t.classList.remove('sorted-asc','sorted-desc'); });
+      th.classList.add(asc ? 'sorted-asc' : 'sorted-desc');
+      rows.sort(function(a, b){
+        var av = a.children[colIndex].textContent.trim().toLowerCase();
+        var bv = b.children[colIndex].textContent.trim().toLowerCase();
+        if (av < bv) return asc ? -1 : 1;
+        if (av > bv) return asc ? 1 : -1;
+        return 0;
+      });
+      rows.forEach(function(r){ tbody.appendChild(r); });
+    });
+  });
+});
+
+// Fortschrittsbalken + aktiver Nav-Link (Scrollspy)
+var allSections = Array.from(document.querySelectorAll('main section[id]'));
+var navLinks = Array.from(document.querySelectorAll('#main-nav a'));
+var progressBar = document.getElementById('nav-progress-bar');
+
+function updateScrollProgress(){
+  var scrollTop = window.scrollY || document.documentElement.scrollTop;
+  var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  if (progressBar) progressBar.style.width = pct + '%';
+
+  var current = allSections[0] ? allSections[0].id : '';
+  allSections.forEach(function(sec){
+    var rect = sec.getBoundingClientRect();
+    if (rect.top <= 120) current = sec.id;
+  });
+  navLinks.forEach(function(link){
+    link.classList.toggle('nav-active', link.getAttribute('data-nav') === current);
+  });
+
+  var backBtn = document.getElementById('back-to-top');
+  if (backBtn) backBtn.classList.toggle('show', scrollTop > 400);
+}
+window.addEventListener('scroll', updateScrollProgress);
+window.addEventListener('resize', updateScrollProgress);
+updateScrollProgress();
+
+// Nach-oben-Button
+var backToTopBtn = document.getElementById('back-to-top');
+if (backToTopBtn) {
+  backToTopBtn.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+// Zufalls-Tipp-Button
+var tips = [
+  "Speichere regelmäßig unter neuem Namen – ein kaputter Spielstand tut sonst richtig weh.",
+  "Satelliten an Grenz-Gates geben dir Vorwarnung vor anrückenden Xenon-Flotten.",
+  "Kapitalschiffe nie ohne Eskorte patrouillieren lassen – Enterversuche sind sonst leicht.",
+  "Der Handelsmanager verkauft automatisch – Frachter direkt nach Kauf damit ausstatten spart viel Klickarbeit.",
+  "Ruf steigt nicht linear: Von +20 auf +30 dauert deutlich länger als von 0 auf +20.",
+  "Docke an einer Werft an, um dort Baupläne für Schiffe deiner eigenen Fraktion zu kaufen.",
+  "SETA (Zeitraffer) hilft enorm bei langen Reisen – aber Vorsicht bei Kampfsituationen in der Nähe.",
+  "Der Terran-Cadet-Start gilt als bester Einstieg für neue Piloten.",
+  "Laser-Türme an Handelsrouten platzieren schützt Frachter günstiger als ganze Flotten.",
+  "Mit Shift+1 wechselst du schnell in den Reisemodus für lange Strecken.",
+  "Vor großen Updates (wie 9.0) immer erst prüfen, ob installierte Mods noch kompatibel sind.",
+  "Eine einzelne, einfache Produktionskette zu verstehen bringt am Anfang mehr als ein Mega-Komplex."
+];
+var tipBtn = document.getElementById('random-tip-btn');
+var tipPopup = document.getElementById('tip-popup');
+var tipText = document.getElementById('tip-text');
+var tipClose = document.getElementById('tip-close');
+if (tipBtn) {
+  tipBtn.addEventListener('click', function(){
+    var pick = tips[Math.floor(Math.random() * tips.length)];
+    tipText.textContent = pick;
+    tipPopup.classList.add('show');
+  });
+}
+if (tipClose) {
+  tipClose.addEventListener('click', function(){
+    tipPopup.classList.remove('show');
+  });
+}
+</script>
+
+</body>
+</html>
